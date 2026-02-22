@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Rural Healthcare Assistant</title>
+    <meta name="description"
+        content="Free rural healthcare assistant — symptom checker & hospital locator powered by rule-based logic.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ─── NAVBAR ─── -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <svg width="28" height="28" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="90" fill="none" stroke="#38bdf8" stroke-width="18" />
+                <circle cx="100" cy="100" r="72" fill="white" />
+                <rect x="91" y="42" width="18" height="18" rx="3" fill="#0d9488" />
+                <rect x="85" y="48" width="30" height="6" rx="2" fill="#0d9488" />
+                <rect x="97" y="42" width="6" height="18" rx="2" fill="#0d9488" />
+                <line x1="100" y1="65" x2="100" y2="150" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+                <path d="M100 72 Q85 62 70 66 Q78 70 82 76 Q86 72 100 72Z" fill="#334155" />
+                <path d="M100 72 Q115 62 130 66 Q122 70 118 76 Q114 72 100 72Z" fill="#334155" />
+                <path d="M100 80 Q88 88 88 96 Q88 104 100 108 Q88 112 88 120 Q88 128 100 132 Q92 136 92 142 L96 148"
+                    fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+                <path
+                    d="M100 80 Q112 88 112 96 Q112 104 100 108 Q112 112 112 120 Q112 128 100 132 Q108 136 108 142 L104 148"
+                    fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="95" cy="148" r="3" fill="#334155" />
+                <circle cx="105" cy="148" r="3" fill="#334155" />
+            </svg>
+            <span>HealthAssist</span>
+        </div>
+        <div class="nav-links">
+            <a href="#checker">Symptom Checker</a>
+            <a href="#emergency">Emergency</a>
+            <a href="#tips">Health Tips</a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle dark mode">
+            <span class="theme-icon" id="theme-icon">🌙</span>
+        </button>
+    </nav>
+
+    <!-- ─── HERO ─── -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🏥 Free • Rule-Based • No AI Hallucination</div>
+            <h1>Rural Healthcare<br><span class="gradient-text">Made Accessible</span></h1>
+            <p class="hero-subtitle">Enter your symptoms and location. Get possible illness suggestions and find the
+                nearest hospital — all powered by transparent, rule-based logic.</p>
+            <a href="#checker" class="hero-cta">Start Symptom Check ↓</a>
+        </div>
+    </section>
+
+    <!-- ─── STATS ─── -->
+    <section class="stats-bar">
+        <div class="stat-item">
+            <span class="stat-number" data-target="5">0</span>
+            <span class="stat-label">Illnesses Covered</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" data-target="30">0</span>
+            <span class="stat-label">Symptoms Tracked</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" data-target="100">0</span>
+            <span class="stat-label">% Transparent Logic</span>
+        </div>
+    </section>
+
+    <!-- ─── DISCLAIMER ─── -->
+    <div class="disclaimer-banner">
+        <span class="icon">⚠️</span>
+        <p><strong>DISCLAIMER:</strong> This tool provides general health information only and is not a medical
+            diagnosis. Always consult a certified doctor for medical advice.</p>
+    </div>
+
+    <!-- ─── SYMPTOM CHECKER ─── -->
+    <section class="main-section" id="checker">
+        <div class="section-header">
+            <h2>Symptom Checker</h2>
+            <p>Describe what you're feeling and find hospitals near you.</p>
+        </div>
+
+        <div class="checker-grid">
+            <div class="input-card glass-card">
+                <div class="input-group">
+                    <label for="symptoms">Describe your symptoms</label>
+                    <input type="text" id="symptoms" placeholder="e.g. fever, cough, headache" autocomplete="off">
+                    <small>Separate multiple symptoms with commas</small>
+                </div>
+
+                <div class="chip-section">
+                    <span class="chip-label">Quick add:</span>
+                    <div class="chips" id="symptom-chips">
+                        <button class="chip" data-symptom="fever">🤒 Fever</button>
+                        <button class="chip" data-symptom="cough">😷 Cough</button>
+                        <button class="chip" data-symptom="headache">🤕 Headache</button>
+                        <button class="chip" data-symptom="joint pain">🦴 Joint Pain</button>
+                        <button class="chip" data-symptom="nausea">🤢 Nausea</button>
+                        <button class="chip" data-symptom="rash">🔴 Rash</button>
+                        <button class="chip" data-symptom="weakness">😓 Weakness</button>
+                        <button class="chip" data-symptom="chills">🥶 Chills</button>
+                        <button class="chip" data-symptom="stomach pain">🤧 Stomach Pain</button>
+                        <button class="chip" data-symptom="diarrhea">💧 Diarrhea</button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="city">Your City or Village</label>
+                    <input type="text" id="city" placeholder="e.g. Nagpur" autocomplete="off">
+                </div>
+
+                <button id="predict-btn" class="primary-btn">
+                    <span>🔍 Analyze & Find Hospitals</span>
+                    <div class="loader" id="btn-loader" style="display: none;"></div>
+                </button>
+            </div>
+
+            <div id="results-section" class="results-panel hidden">
+                <div class="result-card glass-card illness-card">
+                    <h3>📋 Assessment Result</h3>
+                    <div id="illness-result" class="result-content"></div>
+                </div>
+
+                <div class="result-card glass-card hospital-card">
+                    <h3>🏥 Nearby Hospitals</h3>
+                    <div id="hospital-results" class="result-content"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── EMERGENCY HELPLINE ─── -->
+    <section class="emergency-section" id="emergency">
+        <div class="section-header">
+            <h2>🚨 Emergency Helplines</h2>
+            <p>Save these numbers — they could save a life.</p>
+        </div>
+        <div class="helpline-grid">
+            <div class="helpline-card glass-card">
+                <span class="helpline-icon">🚑</span>
+                <h4>Ambulance</h4>
+                <a href="tel:108" class="helpline-number">108</a>
+            </div>
+            <div class="helpline-card glass-card">
+                <span class="helpline-icon">🏥</span>
+                <h4>Health Helpline</h4>
+                <a href="tel:104" class="helpline-number">104</a>
+            </div>
+            <div class="helpline-card glass-card">
+                <span class="helpline-icon">👶</span>
+                <h4>Child Helpline</h4>
+                <a href="tel:1098" class="helpline-number">1098</a>
+            </div>
+            <div class="helpline-card glass-card">
+                <span class="helpline-icon">🆘</span>
+                <h4>Emergency (Police)</h4>
+                <a href="tel:112" class="helpline-number">112</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── HEALTH TIPS ─── -->
+    <section class="tips-section" id="tips">
+        <div class="section-header">
+            <h2>💡 Daily Health Tips</h2>
+            <p>Simple habits for a healthier life in rural India.</p>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card glass-card">
+                <div class="tip-icon">💧</div>
+                <h4>Stay Hydrated</h4>
+                <p>Drink at least 8 glasses of clean, boiled water daily. Avoid untreated water sources.</p>
+            </div>
+            <div class="tip-card glass-card">
+                <div class="tip-icon">🧼</div>
+                <h4>Wash Hands Often</h4>
+                <p>Use soap and water before eating and after using the toilet. It prevents 80% of infections.</p>
+            </div>
+            <div class="tip-card glass-card">
+                <div class="tip-icon">🦟</div>
+                <h4>Use Mosquito Nets</h4>
+                <p>Sleep under treated mosquito nets to protect against malaria and dengue, especially during monsoon.
+                </p>
+            </div>
+            <div class="tip-card glass-card">
+                <div class="tip-icon">🥗</div>
+                <h4>Eat Balanced Meals</h4>
+                <p>Include dal, green vegetables, seasonal fruits and milk in your daily diet for good immunity.</p>
+            </div>
+            <div class="tip-card glass-card">
+                <div class="tip-icon">💉</div>
+                <h4>Get Vaccinated</h4>
+                <p>Visit your nearest health center for scheduled vaccinations for children and pregnant women.</p>
+            </div>
+            <div class="tip-card glass-card">
+                <div class="tip-icon">🏃</div>
+                <h4>Stay Active</h4>
+                <p>Walk, stretch, or do light exercise for 30 minutes daily. Physical activity prevents many diseases.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <strong>HealthAssist</strong>
+                <p>AI Rural Healthcare Assistant — Built for Hackathon MVP</p>
+            </div>
+            <div class="footer-disclaimer">
+                <p>⚠️ This tool uses rule-based logic only. It does NOT use AI/ML models and does NOT provide real
+                    medical diagnosis. Always visit a certified doctor.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 HealthAssist. Made with ❤️ for rural India.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
